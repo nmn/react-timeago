@@ -138,14 +138,21 @@ export default function TimeAgo({
       : passDownProps
 
   const nextFormatter = (
-    value: number = value,
-    unit: Unit = unit,
-    suffix: Suffix = suffix,
+    nextValue: number = value,
+    nextUnit: Unit = unit,
+    nextSuffix: Suffix = suffix,
     epochMilliseconds: number = then,
-    nextFormatter: Formatter = defaultFormatter,
-    now: () => number = now,
+    formatter: Formatter = defaultFormatter,
+    nextNow: () => number = now,
   ) =>
-    defaultFormatter(value, unit, suffix, epochMilliseconds, nextFormatter, now)
+    defaultFormatter(
+      nextValue,
+      nextUnit,
+      nextSuffix,
+      epochMilliseconds,
+      formatter,
+      nextNow,
+    )
   const effectiveFormatter: Formatter = formatter || defaultFormatter
 
   let content
