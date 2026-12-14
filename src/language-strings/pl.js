@@ -3,10 +3,11 @@ import type { L10nsStrings } from '../formatters/buildFormatter'
 
 // Polish
 function numpf(n: number, s: string, t: string): string {
-  // s - 2-4, 22-24, 32-34 ...
-  // t - 5-21, 25-31, ...
+  // s - 2-4, 22-24, 32-34 ... but not 12-14, 112-114, 212-214 ...
+  // t - 0-1, 5-21, 25-31, ...
   const n10 = n % 10
-  if (n10 > 1 && n10 < 5 && (n > 20 || n < 10)) {
+  const n100 = n % 100
+  if (n10 > 1 && n10 < 5 && (n100 < 12 || n100 > 14)) {
     return s
   } else {
     return t
